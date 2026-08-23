@@ -1,0 +1,15 @@
+# Data Manipulation & Validation
+pandas
+numpy
+pandera
+pyarrow
+
+# Machine Learning & Deep Learning
+torch
+faiss-cpu
+xgboost
+scikit-learn
+
+# API Serving
+fastapi
+uvicorn
