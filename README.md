@@ -23,23 +23,23 @@ The recommendation pipeline implements a classic **Two-Stage Recommendation Arch
 ```mermaid
 graph TD
     %% Data Pipelines
-    subgraph Data Pipeline (Offline)
+    subgraph "Data Pipeline (Offline)"
         csv[spotify_data.csv] -->|01_parse_data.py| interim_feat[data/interim/track_features.parquet]
         interim_feat -->|02_generate_interactions.py| sim_inter[data/interim/playlists.parquet & interactions.parquet]
         sim_inter -->|03_prepare_retrieval_data.py| norm_data[data/processed/retrieval_train.parquet & test.parquet]
     end
 
     %% Training Pipelines
-    subgraph Model Training
+    subgraph "Model Training"
         norm_data -->|04_train_two_tower.py| tt[Two-Tower PyTorch Model]
-        tt -->|Export Embeddings| faiss_db[(FAISS Index)]
+        tt -->|Export Embeddings| faiss_db[("FAISS Index")]
         tt -->|Save Weights| tt_weights[two_tower.pth]
         
         norm_data -->|06_train_ranker.py| xgb_model[XGBoost Ranker]
     end
 
     %% Online Serving API
-    subgraph Real-Time Serving API (FastAPI)
+    subgraph "Real-Time Serving API (FastAPI)"
         api[FastAPI: /recommend/playlist_idx] -->|Load User/Playlist Features| user_f[Playlist Features]
         user_f -->|Embed via User Tower| user_emb[User Vector]
         user_emb -->|Vector Search| faiss_db
